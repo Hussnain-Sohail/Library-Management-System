@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom"
-import "./css/WelcomeUser.css"
+import styles from "./css/WelcomeUser.module.css"
 
 function WelcomeUser() {
     return (
-        <div id="root">
-            <div id="bodyWelcome">
+        <div id={styles.root}>
+            <div id={styles.bodyWelcome}>
 
                 <h1>Welcome</h1>
                 <h1>To My Library</h1>

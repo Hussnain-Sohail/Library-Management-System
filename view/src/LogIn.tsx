@@ -31,15 +31,9 @@ function LogIn() {
                 body: JSON.stringify({ userName, userPassword }),
             });
 
-            if (!request.ok) {
-                setResponseMessage("Could not send requeest");
-                console.error("Request not ok in login.tsx");
-            }
-            else {
-                const response = await request.json();
-                setResponseMessage(response.message);
-                context!.setAccessToken(response.accessToken);
-            }
+            const response = await request.json();
+            setResponseMessage(response.message);
+            context?.setAccessToken(response.accessToken);
 
         }
         catch (error) {

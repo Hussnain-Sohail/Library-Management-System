@@ -1,6 +1,6 @@
 import express from "express";
 import type { Request, Response } from "express";
-import zod from "zod";
+import zod, { transform } from "zod";
 import bcrypt from "bcrypt";
 import { v2 as cloudinary } from "cloudinary";
 import Book from "../../model/BookSchema.ts";
@@ -46,7 +46,7 @@ async function AddNewBook(req: Request, res: Response): Promise<void> {
             return;
         }
 
-        const uploadedImage = await cloudinary.uploader.upload(validBoook.data.imageURL);
+        const uploadedImage = await cloudinary.uploader.upload(validBoook.data.imageURL, { transformation: { width: 300, height: 300, crop: "fit" } });
         if (!uploadedImage) {
             res.status(500).json({ message: "Server error. Could not upload Image" });
             return;

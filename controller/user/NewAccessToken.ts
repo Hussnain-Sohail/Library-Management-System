@@ -4,8 +4,8 @@ import type { Request, Response } from "express"
 
 async function NewAccessTokenProvider(req: Request, res: Response): Promise<void> {
     try {
-        const refreshToken: string = req.cookies.refreshToken;
-        if (!refreshToken) {
+        const refreshToken: string | undefined = req.cookies?.refreshToken;
+        if (!refreshToken || refreshToken === undefined) {
             res.status(403).json({ message: "Invalid no token" });
             return;
         }

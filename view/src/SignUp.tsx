@@ -37,16 +37,10 @@ function SignUp() {
                 credentials: "include",
                 body: JSON.stringify({ userName, userAge, userPassword }),
             });
-            2
-            if (!request.ok) {
-                setResponseMessage("Could not send requeest");
-                console.log("request not ok");
-            }
-            else {
-                const response = await request.json();
-                setResponseMessage(response.message);
-                context!.setAccessToken(response.accessToken);
-            }
+
+            const response = await request.json();
+            setResponseMessage(response.message);
+            context?.setAccessToken(response.accessToken);
 
         }
         catch (error) {

@@ -42,7 +42,11 @@ function HomePage() {
 
     useEffect(() => {
         async () => {
-            await getSample();
+            try {
+                await getSample();
+            } catch (error) {
+                console.error(error);
+            }
         }
     });
 
